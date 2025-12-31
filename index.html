@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gibriel P. Bronio | Portfolio</title>
+    <style>
+        :root {
+            --bg: #f5f6fb;
+            --card: #ffffff;
+            --text: #1f2027;
+            --muted: #5b6071;
+            --accent: #4c6ef5;
+            --accent-soft: rgba(76, 110, 245, 0.1);
+            --border: #e0e3f1;
+            --bg-gradient-start: #fdfdff;
+            --hero-bg: linear-gradient(135deg, #fefefe, #dce6ff);
+            --hero-text: #0c0e1f;
+            --hero-muted: rgba(12, 14, 31, 0.74);
+            --hero-kicker: rgba(12, 14, 31, 0.55);
+            --hero-toggle-border: rgba(0, 0, 0, 0.15);
+            --hero-toggle-hover: rgba(0, 0, 0, 0.06);
+            --hero-cta-bg: #05060a;
+            --hero-cta-color: #fefeff;
+            --hero-cta-secondary-border: rgba(12, 14, 31, 0.25);
+            --hero-cta-secondary-color: #05060a;
+            --hero-cta-secondary-hover: rgba(12, 14, 31, 0.08);
+            --hero-tag-bg: rgba(12, 14, 31, 0.09);
+            --hero-tag-border: rgba(12, 14, 31, 0.14);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(12, 14, 31, 0.12);
+            --hero-highlight-bg: rgba(255, 255, 255, 0.72);
+            --hero-highlight-border: rgba(12, 14, 31, 0.08);
+            --hero-highlight-shadow: rgba(15, 23, 40, 0.15);
+            --hero-floating-bg: rgba(255, 255, 255, 0.9);
+            --hero-floating-text: #05060a;
+            --hero-floating-border: rgba(5, 6, 10, 0.12);
+            --hero-portrait-ring: rgba(76, 110, 245, 0.45);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg) 120%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body.dark-theme {
+            --bg: #0d1117;
+            --card: #161b24;
+            --text: #f0f3ff;
+            --muted: #a9b2ce;
+            --accent: #7b9dff;
+            --accent-soft: rgba(123, 157, 255, 0.15);
+            --border: rgba(255, 255, 255, 0.08);
+            --bg-gradient-start: #030409;
+            --hero-bg: linear-gradient(135deg, #05060a, #14203b);
+            --hero-text: #f5f6ff;
+            --hero-muted: rgba(245, 246, 255, 0.82);
+            --hero-kicker: rgba(245, 246, 255, 0.65);
+            --hero-toggle-border: rgba(255, 255, 255, 0.3);
+            --hero-toggle-hover: rgba(255, 255, 255, 0.12);
+            --hero-cta-bg: #f5f6fb;
+            --hero-cta-color: #05060a;
+            --hero-cta-secondary-border: rgba(255, 255, 255, 0.4);
+            --hero-cta-secondary-color: #f5f6ff;
+            --hero-cta-secondary-hover: rgba(255, 255, 255, 0.12);
+            --hero-tag-bg: rgba(255, 255, 255, 0.12);
+            --hero-tag-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(12, 18, 32, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --hero-highlight-bg: rgba(13, 16, 27, 0.9);
+            --hero-highlight-border: rgba(255, 255, 255, 0.08);
+            --hero-highlight-shadow: rgba(3, 4, 12, 0.55);
+            --hero-floating-bg: rgba(10, 13, 24, 0.9);
+            --hero-floating-text: #f5f6ff;
+            --hero-floating-border: rgba(255, 255, 255, 0.1);
+            --hero-portrait-ring: rgba(123, 157, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        header.hero {
+            background: var(--hero-bg);
+            color: var(--hero-text);
+            padding: 48px 24px 96px;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        header.hero::before,
+        header.hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(0);
+            opacity: 0.65;
+            pointer-events: none;
+            z-index: 0;
+            mix-blend-mode: screen;
+        }
+
+        header.hero::before {
+            width: 420px;
+            height: 420px;
+            top: -120px;
+            left: -80px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(76, 110, 245, 0.35));
+        }
+
+        header.hero::after {
+            width: 680px;
+            height: 680px;
+            bottom: -320px;
+            right: -120px;
+            background: radial-gradient(circle at 50% 20%, rgba(147, 198, 255, 0.85), rgba(5, 6, 10, 0));
+            filter: blur(4px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            padding: 18px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            box-shadow: 0 25px 55px rgba(5, 6, 10, 0.28);
+            backdrop-filter: blur(18px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.2s ease;
+            opacity: 0.7;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .theme-toggle {
+            border: 1px solid var(--hero-toggle-border);
+            background: transparent;
+            color: var(--hero-text);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--hero-toggle-hover);
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy {
+            flex: 1 1 0;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            color: var(--hero-muted);
+            max-width: 640px;
+            margin: 0 0 24px;
+        }
+
+        .hero-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 20px;
+        }
+
+        .hero-pill {
+            border-radius: 999px;
+            padding: 8px 16px;
+            border: 1px solid var(--hero-highlight-border);
+            background: var(--hero-tag-bg);
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .hero-highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 0 0 24px;
+        }
+
+        .hero-highlight {
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid var(--hero-highlight-border);
+            background: var(--hero-highlight-bg);
+            box-shadow: 0 25px 45px var(--hero-highlight-shadow);
+        }
+
+        .hero-highlight .label {
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 11px;
+            color: var(--hero-kicker);
+            margin: 0 0 8px;
+        }
+
+        .hero-highlight .value {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--hero-text);
+        }
+
+        .hero-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            font-size: 12px;
+            color: var(--hero-kicker);
+            margin-bottom: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-kicker::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: var(--hero-kicker);
+            display: inline-block;
+        }
+
+        .hero-summary {
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+
+        .hero-meta li {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 15px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: var(--hero-highlight-bg);
+            border: 1px solid var(--hero-highlight-border);
+            box-shadow: 0 20px 40px var(--hero-highlight-shadow);
+        }
+
+        .hero-meta li span {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 11px;
+            color: var(--hero-kicker);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--hero-cta-bg);
+            color: var(--hero-cta-color);
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-cta.secondary {
+            background: transparent;
+            color: var(--hero-cta-secondary-color);
+            border-color: var(--hero-cta-secondary-border);
+        }
+
+        .hero-cta.secondary:hover {
+            background: var(--hero-cta-secondary-hover);
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-tags span {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--hero-tag-bg);
+            border: 1px solid var(--hero-tag-border);
+            font-size: 13px;
+            color: var(--hero-text);
+        }
+
+        .hero-portrait {
+            flex: 0 0 320px;
+            max-width: 360px;
+            width: clamp(260px, 28vw, 360px);
+            height: clamp(260px, 28vw, 360px);
+            border-radius: 50%;
+            background: linear-gradient(140deg, rgba(76, 110, 245, 0.3), rgba(255, 255, 255, 0.08));
+            padding: 14px;
+            position: relative;
+            overflow: visible;
+            box-shadow: 0 35px 60px rgba(5, 6, 10, 0.35);
+            border: 1px solid var(--hero-portrait-ring);
+        }
+
+        .hero-portrait::after {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 60%);
+            z-index: 0;
+            filter: blur(4px);
+        }
+
+        .hero-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 25px 45px rgba(5, 6, 10, 0.35);
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, 0);
+            min-width: 220px;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border: 1px solid var(--hero-floating-border);
+            background: var(--hero-floating-bg);
+            box-shadow: 0 30px 45px rgba(5, 6, 10, 0.35);
+            color: var(--hero-floating-text);
+            font-size: 0.95rem;
+        }
+
+        .hero-floating-card span {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-floating-card--top {
+            top: -32px;
+            animation: float 11s ease-in-out infinite;
+        }
+
+        .hero-floating-card--bottom {
+            bottom: -32px;
+            animation: float 12s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+            50% {
+                transform: translate(-50%, -10px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-floating-card {
+                animation: none;
+            }
+        }
+
+        main {
+            padding: 0 24px 72px;
+            margin-top: -32px;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 24px auto;
+            max-width: 1100px;
+            box-shadow: 0 25px 45px rgba(5, 6, 10, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .section-accent {
+            background: linear-gradient(135deg, rgba(76, 110, 245, 0.08), rgba(76, 110, 245, 0.02));
+            border-color: transparent;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            margin: 0.2rem 0 0;
+            font-size: 30px;
+        }
+
+        .section-eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .section-note {
+            margin: 0;
+            color: var(--muted);
+            max-width: 360px;
+            font-size: 0.95rem;
+        }
+
+        .section-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .section-body p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .insight-card {
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), var(--accent-soft));
+            box-shadow: 0 12px 24px rgba(19, 33, 68, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px rgba(19, 33, 68, 0.15);
+        }
+
+        .insight-label {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0 0 6px;
+        }
+
+        .insight-value {
+            font-size: 1.4rem;
+            margin: 0 0 4px;
+            font-weight: 700;
+        }
+
+        .insight-note {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .beliefs-grid,
+        .experience-grid,
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .beliefs-grid .card p {
+            margin: 0;
+        }
+
+        .skills-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .skills-toolbar button {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        body.dark-theme .skills-toolbar button {
+            background: var(--card);
+        }
+
+        .skills-toolbar button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .skills-toolbar span {
+            font-size: 14px;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            padding: 20px;
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .skill-card h3 {
+            margin-top: 0;
+        }
+
+        .skill-card--hidden {
+            opacity: 0.1;
+            transform: scale(0.97);
+        }
+
+        .skill-card:focus-visible,
+        .skill-card.selected {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.2);
+        }
+
+        .skill-detail {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px dashed var(--border);
+            padding: 16px 20px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .timeline {
+            border-left: 3px solid var(--accent);
+            padding-left: 24px;
+        }
+
+        .timeline-item {
+            margin-bottom: 24px;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 4px;
+        }
+
+        .experience-grid .card {
+            border-top: 4px solid var(--accent);
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact a {
+            display: inline-block;
+            margin-top: 16px;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px;
+            font-size: 14px;
+        }
+
+        .section.contact .section-header {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .section.contact .section-body {
+            align-items: center;
+            text-align: center;
+        }
+
+        .scroll-top {
+            position: fixed;
+            right: 24px;
+            bottom: 32px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .scroll-top:focus-visible {
+            outline: 3px solid rgba(76, 110, 245, 0.4);
+        }
+
+        @media (max-width: 720px) {
+            .section {
+                padding: 28px;
+            }
+
+            .timeline {
+                border: none;
+                padding-left: 0;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 24px;
+            }
+
+            .nav {
+                border-radius: 32px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero-pill-row {
+                justify-content: center;
+            }
+
+            .hero-highlight-grid,
+            .hero-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-portrait {
+                width: 260px;
+                height: 260px;
+                margin: 16px auto 0;
+            }
+
+            .hero-floating-card {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <nav class="nav">
+            <div class="logo">Gibriel Bronio</div>
+            <div class="nav-links">
+                <a href="#snapshot">Snapshot</a>
+                <a href="#beliefs">Beliefs</a>
+                <a href="#skills">Skills</a>
+                <a href="#qualifications">Qualifications</a>
+                <a href="#training">Training</a>
+                <a href="#experience">Experience</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+        </nav>
+        <div class="hero-content">
+            <div class="hero-copy">
+                <p class="hero-kicker">Student Portfolio</p>
+                <h1>GIBRIEL P. BRONIO</h1>
+                <div class="hero-pill-row" aria-label="Focus highlights">
+                    <span class="hero-pill">Faith-Driven</span>
+                    <span class="hero-pill">Campus Leader</span>
+                    <span class="hero-pill">Storyteller</span>
+                </div>
+                <p class="hero-summary">
+                    Emerging student leader known for positive energy (“Pogi syempre”) and commitment to faith,
+                    family, and community. I bring discipline, creativity, and empathy to every academic challenge.
+                </p>
+                <div class="hero-highlight-grid" aria-label="Spotlight stats">
+                    <article class="hero-highlight">
+                        <p class="label">Mindset</p>
+                        <p class="value">Grateful, grounded, and ready to uplift every teammate.</p>
+                    </article>
+                    <article class="hero-highlight">
+                        <p class="label">Mission</p>
+                        <p class="value">Turn classroom moments into opportunities to serve and inspire.</p>
+                    </article>
+                    <article class="hero-highlight">
+                        <p class="label">Superpower</p>
+                        <p class="value">Translating faith and empathy into organized action.</p>
+                    </article>
+                </div>
+                <ul class="hero-meta">
+                    <li><span>Focus</span> Holistic student development & community service</li>
+                    <li><span>Location</span> Prk. Bagong Tuklas, Koronadal City</li>
+                    <li><span>Age</span> 18 years old</li>
+                    <li><span>Height</span> 5'11"</li>
+                    <li><span>Faith</span> Catholic</li>
+                </ul>
+                <div class="hero-actions">
+                    <a class="hero-cta" href="#experience">View Experience</a>
+                </div>
+                <div class="hero-tags">
+                    <span>Pogi Syempre</span>
+                    <span>Faith-Driven</span>
+                </div>
+            </div>
+            <div class="hero-portrait">
+                <img src="./download.jpg"
+                    alt="Portrait of Gibriel P. Bronio smiling confidently in a studio" />
+                <div class="hero-floating-card hero-floating-card--top">
+                    Faith &amp; Service
+                    <span>Non-negotiable values</span>
+                </div>
+                <div class="hero-floating-card hero-floating-card--bottom">
+                    3+ Leadership Roles
+                    <span>Facilitator / Volunteer / Peer coach</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="snapshot" class="section section-accent">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Snapshot</p>
+                    <h2>Personal Profile</h2>
+                </div>
+                <p class="section-note">Key details that shape how I show up in class, on campus, and in the community.</p>
+            </div>
+            <div class="section-body">
+                <div class="insights-grid">
+                    <article class="insight-card">
+                        <p class="insight-label">Name</p>
+                        <p class="insight-value">Gibriel P. Bronio</p>
+                        <p class="insight-note">Student advocate & dependable teammate.</p>
+                    </article>
+                    <article class="insight-card">
+                        <p class="insight-label">Age</p>
+                        <p class="insight-value" data-count="18">18</p>
+                        <p class="insight-note">Balancing senior high milestones with service.</p>
+                    </article>
+                    <article class="insight-card">
+                        <p class="insight-label">Height</p>
+                        <p class="insight-value">5'11"</p>
+                        <p class="insight-note">Keeps an eye on the big picture—literally.</p>
+                    </article>
+                    <article class="insight-card">
+                        <p class="insight-label">Hometown</p>
+                        <p class="insight-value">Prk. Bagong Tuklas</p>
+                        <p class="insight-note">Koronadal City, rooted in family and neighbors.</p>
+                    </article>
+                    <article class="insight-card">
+                        <p class="insight-label">Faith</p>
+                        <p class="insight-value">Catholic</p>
+                        <p class="insight-note">Guided by gratitude and service values.</p>
+                    </article>
+                    <article class="insight-card">
+                        <p class="insight-label">Signature</p>
+                        <p class="insight-value">Pogi syempre</p>
+                        <p class="insight-note">Confidence with heart and humor.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="beliefs" class="section">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Beliefs</p>
+                    <h2>Guiding Principles</h2>
+                </div>
+                <p class="section-note">Disciplined study, responsibility, and perseverance form the backbone of my academic and personal growth.</p>
+            </div>
+            <div class="section-body">
+                <p>I believe that continuous learning and hard work are important in achieving personal and academic goals. Discipline, responsibility, and perseverance help me become a better student and individual, and education is a powerful tool that prepares me for future opportunities and success.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="section section-accent">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Skills</p>
+                    <h2>Strengths In Motion</h2>
+                </div>
+                <p class="section-note">Filter between focus areas and tap any card to surface a real-world takeaway.</p>
+            </div>
+            <div class="section-body">
+                <div class="skills-toolbar">
+                    <button data-filter="all" class="active" type="button">All</button>
+                    <button data-filter="verbal" type="button">Verbal</button>
+                    <button data-filter="leadership" type="button">Leadership</button>
+                    <button data-filter="strategy" type="button">Strategy</button>
+                    <span class="filter-status">Showing all skills</span>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card" tabindex="0" data-category="verbal" data-detail="Hosts group reflections and presents updates that keep teammates informed without overwhelming them.">
+                        <h3>Communication skills</h3>
+                        <p>Translate complex topics into approachable stories using voice, visuals, and empathy.</p>
+                    </article>
+                    <article class="skill-card" tabindex="0" data-category="verbal" data-detail="Balances academics, service, and family time through prioritized task batching.">
+                        <h3>Time Management</h3>
+                        <p>Plan weekly targets, block focus sessions, and reflect on wins to stay on track.</p>
+                    </article>
+                    <article class="skill-card" tabindex="0" data-category="leadership" data-detail="Coached younger peers through STEM fairs, highlighting growth and boosting morale.">
+                        <h3>Team Leadership</h3>
+                        <p>Set rituals, listen actively, and guide peers toward shared accountability.</p>
+                    </article>
+                    <article class="skill-card" tabindex="0" data-category="leadership" data-detail="Builds inclusive spaces where everyone can contribute ideas and feel supported.">
+                        <h3>Teamwork & Cooperation</h3>
+                        <p>Keep collaboration calm and organized, even when deadlines approach.</p>
+                    </article>
+                    <article class="skill-card" tabindex="0" data-category="strategy" data-detail="Applies research and experimentation to pinpoint the most impactful action.">
+                        <h3>Problem-Solving</h3>
+                        <p>Break down challenges, test options quickly, and deliver practical solutions.</p>
+                    </article>
+                    <article class="skill-card" tabindex="0" data-category="strategy" data-detail="Communicates updates to teachers, parents, and classmates with clarity and honesty.">
+                        <h3>Stakeholder Communication</h3>
+                        <p>Share decisions transparently through concise recaps and accessible data.</p>
+                    </article>
+                </div>
+                <div class="skill-detail" aria-live="polite">
+                    Select a skill card to read a highlight about how I use it.
+                </div>
+            </div>
+        </section>
+
+        <section id="qualifications" class="section">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Qualifications</p>
+                    <h2>Education & Formation</h2>
+                </div>
+                <p class="section-note">Sustained commitment to academic rigor while serving classmates and faculty.</p>
+            </div>
+            <div class="section-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>College Student</h3>
+                        <strong>Sultan Kudarat State University</strong>
+                        <p>Works independently or with a team to deliver assignments, adapt to evolving tasks, and support collective goals.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>BSc, Computer Science (In Progress)</h3>
+                        <strong>Sultan Kudarat State University</strong>
+                        <p>Dedicated to mastering computing fundamentals while practicing discipline, punctuality, and respect for mentoring faculty.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="section section-accent">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Training</p>
+                    <h2>Workshops & Activities</h2>
+                </div>
+                <p class="section-note">Hands-on experiences that sharpen confidence, communication, and collaboration.</p>
+            </div>
+            <div class="section-body">
+                <div class="training-grid">
+                    <article class="card">
+                        <h3>Campus Engagement</h3>
+                        <p>Joined school-based initiatives, academic competitions, and classroom trainings that improved my knowledge, discipline, and teamwork.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Leadership Clinics</h3>
+                        <p>Participated in peer-mentoring circles that focused on empathy, conflict resolution, and presentational speaking.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Faith & Service Outreach</h3>
+                        <p>Volunteer work within Catholic youth programs strengthened my sense of responsibility and community-first mindset.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Experience</p>
+                    <h2>Highlights In Practice</h2>
+                </div>
+                <p class="section-note">Real scenarios where I applied leadership, organization, and collaboration.</p>
+            </div>
+            <div class="section-body">
+                <div class="experience-grid">
+                    <article class="card">
+                        <h3>Class Project Facilitator</h3>
+                        <p>Coordinated research groups, divided deliverables, and ensured everyone understood expectations ahead of presentations.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Community Initiative Volunteer</h3>
+                        <p>Supported neighborhood drives in Koronadal by promoting activities, documenting progress, and encouraging youth participation.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Peer Support Lead</h3>
+                        <p>Offered guidance to classmates balancing workload and personal responsibilities, reinforcing a culture of respect and trust.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="section-header">
+                <div>
+                    <p class="section-eyebrow">Contact</p>
+                    <h2>Ready to collaborate?</h2>
+                </div>
+                <p class="section-note">I partner with visionary teams that value clarity, compassion, and experimentation.</p>
+            </div>
+            <div class="section-body">
+                <a href="https://www.facebook.com/gibriel.p.bronio">Message Me</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Gibriel P. Bronio. All rights reserved.
+    </footer>
+
+    <script>
+        const body = document.body;
+        const themeToggle = document.querySelector('.theme-toggle');
+        const filterButtons = document.querySelectorAll('[data-filter]');
+        const skillCards = document.querySelectorAll('.skill-card');
+        const filterStatus = document.querySelector('.filter-status');
+        const yearEl = document.getElementById('year');
+        const THEME_STORAGE_KEY = 'portfolio-theme';
+
+        const applyTheme = (mode) => {
+            const isDark = mode === 'dark';
+            body.classList.toggle('dark-theme', isDark);
+
+            if (themeToggle) {
+                const label = isDark ? 'Light mode' : 'Dark mode';
+                themeToggle.textContent = label;
+                themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+                themeToggle.setAttribute('aria-pressed', String(isDark));
+            }
+        };
+
+        const readStoredTheme = () => {
+            try {
+                return localStorage.getItem(THEME_STORAGE_KEY);
+            } catch (error) {
+                return null;
+            }
+        };
+
+        const writeStoredTheme = (mode) => {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, mode);
+            } catch (error) {
+                // Storage may be unavailable (private mode, etc.)
+            }
+        };
+
+        const getInitialTheme = () => {
+            const storedTheme = readStoredTheme();
+            if (storedTheme) {
+                return storedTheme;
+            }
+            if (window.matchMedia) {
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            return 'light';
+        };
+
+        const toggleTheme = () => {
+            const nextTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            writeStoredTheme(nextTheme);
+        };
+
+        applyTheme(getInitialTheme());
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filterValue = button.dataset.filter;
+                filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+                skillCards.forEach((card) => {
+                    const matches = filterValue === 'all' || card.dataset.category === filterValue;
+                    card.classList.toggle('skill-card--hidden', !matches);
+                });
+                filterStatus.textContent =
+                    filterValue === 'all'
+                        ? 'Showing all skills'
+                        : `Focusing on ${button.textContent.toLowerCase()} skills`;
+            });
+        });
+
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+    </script>
+</body>
+</html>
